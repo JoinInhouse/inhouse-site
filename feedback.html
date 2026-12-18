@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--cr:#8E1B23;--cr2:#97071F;--ink:#242522;--sub:#5C5D59;--g:#F2F3F4;--line:#E3E4E6;--pink:#FBF1F2}
+[hidden]{display:none!important}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:20px}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -150,7 +151,7 @@ f.addEventListener('submit', async e => {
   const mods = want.slice().sort((a, b) => a - b).map(i => String(i + 1).padStart(2, '0') + ' ' + MODS[i].t);
   const payload = { form: 'Feedback', name: nm, email: em, take: $('q1').value.trim(), earn: $('q2').value.trim() ? '£' + $('q2').value.trim() + ' a month' : '', goals: $('q3').value.trim(), helpful: helpful.join('; '), mods: mods.join('; '), modsfb: $('q5').value.trim() };
   $('go').disabled = true; $('go').textContent = 'Sending…';
-  await send(payload);
+  send(payload);
   f.hidden = true; $('thanks').hidden = false; scrollTo({ top: 0 });
 });
 }
