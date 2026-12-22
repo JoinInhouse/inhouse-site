@@ -127,10 +127,12 @@ section{padding-block:clamp(64px,9vw,120px)}
 .opp .ic{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--pink);color:var(--cr);font-weight:800;font-size:20px}
 .opp h3{max-width:none;font-size:21px;letter-spacing:-.02em;line-height:1.2;margin-top:16px}
 .opp p{margin-top:8px;color:var(--sub);font-size:16px;line-height:1.5}
-.opp-close{margin:clamp(64px,9vw,120px) auto 0;max-width:780px;text-align:center;display:grid;gap:14px}
-.opp-close .big{font-size:clamp(30px,3.6vw,46px);line-height:1.15;color:var(--ink)}
-.opp-close p{font-size:19px;color:var(--sub)}
-.opp-close .last{font-size:clamp(22px,2.4vw,28px);font-weight:800;letter-spacing:-.025em;color:var(--ink)}
+.oppc{background:var(--cr);color:#fff;padding-block:clamp(72px,10vw,128px);margin-top:clamp(56px,8vw,96px)}
+.opp-close{margin:0 auto;max-width:820px;text-align:center;display:grid;gap:18px}
+.opp-close .big{font-size:clamp(32px,4vw,52px);line-height:1.12;color:#fff}
+.opp-close p{font-size:clamp(17px,1.6vw,20px);color:rgba(255,255,255,.85)}
+.opp-close .last{margin-top:6px;font-size:clamp(24px,2.6vw,32px);font-weight:800;letter-spacing:-.025em;color:#fff}
+.opp-close .last .dot{color:#fff}
 @media(max-width:900px){.opp{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.opp{grid-template-columns:1fr;grid-auto-rows:auto}.opp-intro p{font-size:17px}}
 @media(max-width:760px){.stats{grid-template-columns:1fr}}
@@ -160,12 +162,14 @@ section{padding-block:clamp(64px,9vw,120px)}
 <div><span class="ic" aria-hidden="true">→</span><h3>Turn content into a career</h3><p>Move beyond one-off brand deals. Build long-term brand relationships and multiple streams of creator income.</p></div>
 </div>
 <p class="small">These are exceptional results from top creators, not typical or guaranteed earnings. Real creator earnings data from TikTok Shop and Cruva. Earnings depend on the brand, the product and your content.</p>
+</section>
+<section class="oppc"><div class="w">
 <div class="opp-close">
 <p class="big"><em class="s">Imagine what your life could look like if creating content became your most valuable skill.</em></p>
 <p>You don't need to figure it all out on your own.</p>
 <p class="last">That's why we built inhouse<span class="dot">.</span></p>
 </div>
-</section>
+</div></section>
 
 <style>
 .fit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(28px,5vw,72px);align-items:start}
@@ -190,19 +194,19 @@ section{padding-block:clamp(64px,9vw,120px)}
 </section>
 
 <style>
-.team{display:grid;gap:28px;margin-top:40px}
-.mem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:28px;align-items:center}
-.mem img{width:120px;height:120px;border-radius:50%;object-fit:cover;display:block;background:#fff}
+.team{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,36px);margin-top:40px;max-width:900px}
+.mem{display:flex;flex-direction:column;gap:20px}
+.mem img{width:100%;aspect-ratio:4/5;height:auto;border-radius:20px;object-fit:cover;object-position:center top;display:block;background:#fff}
 .mem h3{font-size:clamp(24px,2.6vw,30px);letter-spacing:-.025em}
 .mem .role{color:var(--cr);font-weight:700;font-size:15px;margin-top:4px}
-.mem p{margin-top:8px;color:var(--sub);max-width:70ch}
-@media(max-width:560px){.mem{grid-template-columns:84px minmax(0,1fr);gap:18px;align-items:start}.mem img{width:84px;height:84px}}
+.mem p{margin-top:8px;color:var(--sub);max-width:60ch}
+@media(max-width:640px){.team{grid-template-columns:1fr}}
 </style>
 <section class="grey" data-pop="5"><div class="w">
 <h2 class="h2">Taught by people who've built this <em class="s">from both sides.</em></h2>
 <div class="team">
-<div class="mem"><img src="founder-bronte.jpg" alt="Bronte Culleton" width="120" height="120"><div><h3>Bronte Culleton</h3><p class="role">Co-founder, creator commerce and strategy</p><p>Founder of Social St, a TikTok Shop agency. Has worked with over 3,000 creators and the top beauty brands on TikTok. Ex-TikTok Shop and ex-Amazon.</p></div></div>
-<div class="mem"><img src="founder-adam.jpg" alt="Adam Moriarty" width="120" height="120"><div><h3>Adam Moriarty</h3><p class="role">Co-founder, creator growth and brand strategy</p><p>Ex-Gymshark, former agency owner and brand consultant. Founder of Beyond The Algorithm, with a combined audience of 71,477. Brings firsthand creator experience and work with leading beauty and wellness brands.</p></div></div>
+<div class="mem"><img src="founder-bronte.jpg" alt="Bronte Culleton" width="800" height="1000"><div><h3>Bronte Culleton</h3><p class="role">Co-founder, creator commerce and strategy</p><p>Founder of Social St, a TikTok Shop agency. Has worked with over 3,000 creators and the top beauty brands on TikTok. Ex-TikTok Shop and ex-Amazon.</p></div></div>
+<div class="mem"><img src="founder-adam.jpg" alt="Adam Moriarty" width="800" height="1000"><div><h3>Adam Moriarty</h3><p class="role">Co-founder, creator growth and brand strategy</p><p>Ex-Gymshark, former agency owner and brand consultant. Founder of Beyond The Algorithm, with a combined audience of 71,477. Brings firsthand creator experience and work with leading beauty and wellness brands.</p></div></div>
 </div></div></section>
 
 <style>
