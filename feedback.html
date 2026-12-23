@@ -67,6 +67,17 @@ main{padding-block:clamp(48px,7vw,88px)}
 .money em{font-style:normal;color:var(--sub);padding-right:16px;white-space:nowrap}
 .opts{display:grid;gap:10px}
 .other{margin-top:4px}
+.incl{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.incl li{display:flex;gap:10px;align-items:flex-start}
+.incl li::before{content:"✓";color:var(--cr);font-weight:800}
+.pricebox{display:grid;gap:18px;margin-top:10px;padding:clamp(20px,3vw,28px);border:1px solid #C8C9CC;border-radius:14px}
+.cur{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.amt{font-size:clamp(40px,6vw,56px);font-weight:800;letter-spacing:-.04em;line-height:1.1;color:var(--cr)}
+.amt small{font-size:17px;font-weight:500;letter-spacing:0;color:var(--sub)}
+.amt.un{color:var(--sub);opacity:.55}
+.pricebox input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--cr);cursor:pointer}
+.pricebox input[type=range]:focus-visible{outline:2px solid var(--cr);outline-offset:2px;border-radius:8px}
+.ends{display:flex;justify-content:space-between;margin-top:-14px;font-size:15px;color:var(--sub)}
 .mods{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
 .mod{border:1px solid var(--line);border-radius:14px;transition:border-color .2s,background .2s}
 .mod.on{border-color:var(--cr);background:var(--pink)}
@@ -125,7 +136,13 @@ main{padding-block:clamp(48px,7vw,88px)}
 
 <div class="q"><span class="num">9 of 11</span><label class="t" for="q8">Is there anything that would put you off joining something like inhouse.?</label><textarea id="q8"></textarea></div>
 
-<fieldset class="q"><legend><span class="num">10 of 11</span>What would you be comfortable paying monthly for everything we're planning to offer?</legend><div class="opts" data-q="pay" data-type="radio"></div></fieldset>
+<fieldset class="q"><legend><span class="num">10 of 11</span>What would you consider a fair monthly price for everything included in inhouse.?</legend><p>As a reminder, your membership includes:</p>
+<ul class="incl"><li>Full creator education program</li><li>Bi-weekly live coaching calls</li><li>Ready-to-use content briefs</li><li>AI tools to help you create content faster</li><li>Revenue calculators and financial support tools</li><li>Private creator community</li><li>Exclusive brand opportunities on and beyond TikTok</li><li>Access to inhouse. pop-up creator houses</li></ul>
+<div class="pricebox"><div class="cur" role="radiogroup" aria-label="Where are you based?"><label class="opt"><input type="radio" name="region" id="r-uk" value="UK" checked>UK (£)</label><label class="opt"><input type="radio" name="region" id="r-us" value="US">US ($)</label></div>
+<div class="amt un" id="amt" aria-hidden="true"></div>
+<input type="range" id="price" min="0" value="0" step="1" aria-label="Fair monthly price">
+<div class="ends" aria-hidden="true"><span id="p-min"></span><span id="p-max"></span></div>
+<p class="hint" id="p-hint">Move the slider to choose your price.</p></div></fieldset>
 
 <fieldset class="q"><legend><span class="num">11 of 11</span>Would you be interested in being one of our 10 founding creators, with free access at launch?</legend><div class="opts" data-q="founding" data-type="radio"></div></fieldset>
 
@@ -150,7 +167,6 @@ const OPTS = {
   earn: ["£0–£500","£500–£2k","£2k–£5k","£5k–£10k","£10k–£25k","£25k+"],
   motiv: ["Making as much money as possible","Having financial freedom","Beating my own earnings records","Competitions, challenges and rewards","Working with bigger brands","Becoming better at creating content","Being recognised as a top-performing creator","Being part of a community of ambitious people","Having more flexibility and control over my time","Building a long-term career as a creator"],
   feat: ["Content masterclass","Personalised feedback on my videos","Live calls with experts and top-performing creators","Weekly content briefs and video ideas","Insights into what's converting right now","AI tools to create content faster","Earnings trackers and financial tools","Private creator community","In-person creator houses and events","Exclusive brand opportunities","Opportunities to earn beyond TikTok","Direct access to a team that can help me grow"],
-  pay: ["Under £25","£25–£49","£50–£99","£100–£149","£150+","It depends on the value I'm getting"],
   founding: ["Yes","No","I'd like to know more"]
 };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -166,6 +182,24 @@ document.querySelectorAll('.opts[data-q]').forEach(box => {
 const MODS = [{"t": "Course overview", "b": ["Who we are and why we started inhouse", "How the course works and what we’ll do on the live calls", "What you’ll make by the end and how the brand matching step works"]}, {"t": "The New Way & Earning Potential", "b": ["How creators used to get paid and how brands work with creators now", "How you can earn from content that runs on a brand’s account, in ads or on TikTok Shop", "What % of sales and % of ad spend mean, with a worked example of each", "What makes a brand want to spend more on a video or brief you again"]}, {"t": "Marketing Funnel & Platform Differences", "b": ["What is the marketing funnel + how does it relate to paid ad content", "What someone needs to see when they’re discovering a product vs when they’re thinking about buying it", "How you’d adapt one concept for TikTok Shop, an organic Reel and a Meta ad"]}, {"t": "Creator Profile Options", "b": ["Option 1: Send videos to the brand to publish on its account or run as ads", "Option 2: Post on your existing account / full follower profile", "Option 3: Build a dedicated account for affiliate content", "How to choose the route that fits your goals and where you want your content to appear"]}, {"t": "Production Workflow", "b": ["Before filming, understand the product, read the brief, pick the angle, write the script or prompts and make a shot list", "On the day, capture main takes, hook variations and extra product footage", "After filming, edit, review, make revisions and deliver the files"]}, {"t": "The Kit", "b": ["What you can film with an iPhone, a tripod and natural light", "When a mic or an extra light will make a difference", "How to get clean audio and sharp product shots with what you already have"]}, {"t": "The Set Up", "b": ["Where to put the phone, light and product", "How to set up for face-to-camera vs a close-up demo", "How to batch filming so you can get several videos out of one session"]}, {"t": "Product & Audience Research", "b": ["Where to look for ideas, from product pages and reviews to comments and existing videos", "How to spot who’s buying it, what they care about and what’s stopping them from buying", "How to choose one main selling point for one video and decide what footage will prove it", "How to find different angles for the same product, from answering an objection to showing it in a routine"]}, {"t": "Content Formats", "b": ["The different ways you can create, including face-to-camera, voiceover, hands-only, demos and routines", "How to match the format to the angle and choose a style you can film consistently"]}, {"t": "The Script", "b": ["How to open with something your specific viewer cares about", "When to introduce the product, when to show it working and how to end with a clear CTA", "How to write words that sound natural out loud", "How to weave in approved product claims and plan the shots alongside the script"]}, {"t": "No Script", "b": ["Write down your hook, 3–5 talking points and CTA", "Speak like you’re recommending the product to a friend", "Film five different openings and see which delivery feels strongest", "Know when you need another take and when the natural one is good enough"]}, {"t": "Production", "b": ["How to film on your iPhone and use the CapCut teleprompter", "How to fix a take that feels flat or sounds like you’re reading", "How to film texture shots, application and product close-ups", "What extra footage to grab before you pack everything away"]}, {"t": "The Edit", "b": ["How to choose the first shot and cut dead time", "Where to add captions, product footage and on-screen text", "How to cut the same footage into a lo-fi version and a more polished version", "How to swap in new hooks without re-editing the whole video", "Where AI and templates can speed up the edit"]}, {"t": "TikTok Upload + SEO", "b": ["How to choose a search phrase based on what the customer might actually type", "How to use it naturally in the video, on-screen text or caption", "How to choose a cover, add the product link where relevant and check the post before publishing"]}, {"t": "IG Upload + SEO", "b": ["What you’d change when taking the same video from TikTok to Reels", "How to choose the cover, caption and CTA based on what you want people to do", "What to check before posting, including tags and partnership labels where relevant"]}, {"t": "Ad Violations", "b": ["Common things to check in the script, visuals and captions before filming", "Examples of beauty and wellness claims you’d send back to the brand for approval", "Where to check current TikTok and Meta guidance when you’re unsure"]}, {"t": "What to do if you get a violation", "b": ["Read the reason and check it against the script, visuals and product listing", "Work out whether you need to edit, re-film or appeal", "Rewrite the flagged line while keeping the original selling point"]}, {"t": "How to read performance + improve", "b": ["How to read views, watch time, clicks and sales where the data is available", "How to use the results to decide whether to revisit the hook, the product demo or the CTA", "How to test one change and apply what you learn to your next video"]}, {"t": "How to work with an inhouse brand + get continuous work", "b": ["What happens from an inhouse brand brief to final delivery", "How to handle feedback and revisions and confirm where the video can run", "How creators get paid through inhouse", "How to pitch follow-up ideas based on what worked"]}];
 $('mods').innerHTML = MODS.map((m, i) => `<li class="mod"><div class="mod-r"><span class="no">${String(i + 1).padStart(2, '0')}</span><details><summary>${esc(m.t)}</summary><ul>${m.b.map(b => `<li>${esc(b)}</li>`).join('')}</ul></details></div></li>`).join('');
 const val = q => [...document.querySelectorAll(`input[name="${q}"]:checked`)].map(x => x.value).join('; ');
+// Price slider: steps are smaller at the low end. US time zones start on $, everyone else on £, and people can switch.
+const PRICES = [29,39,49,59,69,79,89,99,119,149,179,199,249,299,349,399,449,499,599,699,799,899,999,1249,1499,1749,2000];
+const US_TZ = /^(America\/(New_York|Detroit|Chicago|Menominee|Denver|Boise|Phoenix|Los_Angeles|Anchorage|Juneau|Sitka|Metlakatla|Yakutat|Nome|Adak|Indiana\/.+|Indianapolis|Kentucky\/.+|Louisville|North_Dakota\/.+)|Pacific\/Honolulu)$/;
+const price = $('price');
+let picked = false;
+try { if (US_TZ.test(Intl.DateTimeFormat().resolvedOptions().timeZone)) $('r-us').checked = true; } catch (x) {}
+const money = n => ($('r-us').checked ? '$' : '£') + n.toLocaleString('en-GB');
+const showPrice = () => {
+  const a = money(PRICES[price.value]);
+  $('amt').innerHTML = `${a} <small>a month</small>`; $('amt').classList.toggle('un', !picked);
+  $('p-min').textContent = money(PRICES[0]); $('p-max').textContent = money(PRICES[PRICES.length - 1]);
+  $('p-hint').hidden = picked; price.setAttribute('aria-valuetext', picked ? `${a} a month` : 'Not chosen yet');
+};
+price.max = PRICES.length - 1;
+['input', 'pointerup', 'keyup'].forEach(n => price.addEventListener(n, e => { if (n === 'keyup' && e.key === 'Tab') return; picked = true; showPrice(); }));
+document.querySelectorAll('input[name=region]').forEach(r => r.addEventListener('change', showPrice));
+showPrice();
+const payAnswer = () => picked ? `${money(PRICES[price.value])} a month (${$('r-us').checked ? 'US' : 'UK'})` : '';
 const f = $('fb');
 f.addEventListener('submit', e => {
   e.preventDefault();
@@ -174,7 +208,7 @@ f.addEventListener('submit', e => {
   $('err').hidden = !!ok; if (!ok) { $('nm').focus(); return; }
   // The Google Form has no handle question yet, so handles are saved after the name.
   const handles = [['TikTok', $('tt').value.trim()], ['Instagram', $('ig').value.trim()]].filter(h => h[1]).map(h => h.join(': ')).join(', ');
-  send({ name: handles ? `${nm} (${handles})` : nm, email: em, earn: val('earn'), frust: $('q2').value.trim(), motiv: val('motiv'), feat: val('feat'), access: $('q5').value.trim(), weekly: $('q6').value.trim(), nobrainer: $('q7').value.trim(), putoff: $('q8').value.trim(), pay: val('pay'), founding: val('founding') });
+  send({ name: handles ? `${nm} (${handles})` : nm, email: em, earn: val('earn'), frust: $('q2').value.trim(), motiv: val('motiv'), feat: val('feat'), access: $('q5').value.trim(), weekly: $('q6').value.trim(), nobrainer: $('q7').value.trim(), putoff: $('q8').value.trim(), pay: payAnswer(), founding: val('founding') });
   $('go').disabled = true; $('go').textContent = 'Sending…';
   f.hidden = true; $('thanks').hidden = false; scrollTo({ top: 0 });
 });
