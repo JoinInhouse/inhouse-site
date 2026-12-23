@@ -183,11 +183,13 @@ const MODS = [{"t": "Course overview", "b": ["Who we are and why we started inho
 $('mods').innerHTML = MODS.map((m, i) => `<li class="mod"><div class="mod-r"><span class="no">${String(i + 1).padStart(2, '0')}</span><details><summary>${esc(m.t)}</summary><ul>${m.b.map(b => `<li>${esc(b)}</li>`).join('')}</ul></details></div></li>`).join('');
 const val = q => [...document.querySelectorAll(`input[name="${q}"]:checked`)].map(x => x.value).join('; ');
 // Price slider: steps are smaller at the low end. US time zones start on $, everyone else on £, and people can switch.
-const PRICES = [29,39,49,59,69,79,89,99,119,149,179,199,249,299,349,399,449,499,599,699,799,899,999,1249,1499,1749,2000];
+const UK_PRICES = [29,39,49,59,69,79,89,99,119,149,179,199,249,299,349,399,449,499,599,699,799,899,999,1249,1499,1749,2000];
+const US_PRICES = [50, ...UK_PRICES.filter(n => n > 50)];
 const US_TZ = /^(America\/(New_York|Detroit|Chicago|Menominee|Denver|Boise|Phoenix|Los_Angeles|Anchorage|Juneau|Sitka|Metlakatla|Yakutat|Nome|Adak|Indiana\/.+|Indianapolis|Kentucky\/.+|Louisville|North_Dakota\/.+)|Pacific\/Honolulu)$/;
 const price = $('price');
 let picked = false;
 try { if (US_TZ.test(Intl.DateTimeFormat().resolvedOptions().timeZone)) $('r-us').checked = true; } catch (x) {}
+let PRICES = $('r-us').checked ? US_PRICES : UK_PRICES;
 const money = n => ($('r-us').checked ? '$' : '£') + n.toLocaleString('en-GB');
 const showPrice = () => {
   const a = money(PRICES[price.value]);
@@ -197,7 +199,14 @@ const showPrice = () => {
 };
 price.max = PRICES.length - 1;
 ['input', 'pointerup', 'keyup'].forEach(n => price.addEventListener(n, e => { if (n === 'keyup' && e.key === 'Tab') return; picked = true; showPrice(); }));
-document.querySelectorAll('input[name=region]').forEach(r => r.addEventListener('change', showPrice));
+document.querySelectorAll('input[name=region]').forEach(r => r.addEventListener('change', () => {
+  // Keep the closest amount when people switch currency.
+  const was = PRICES[price.value];
+  PRICES = $('r-us').checked ? US_PRICES : UK_PRICES;
+  price.max = PRICES.length - 1;
+  price.value = picked ? PRICES.reduce((b, n, i) => Math.abs(n - was) < Math.abs(PRICES[b] - was) ? i : b, 0) : 0;
+  showPrice();
+}));
 showPrice();
 const payAnswer = () => picked ? `${money(PRICES[price.value])} a month (${$('r-us').checked ? 'US' : 'UK'})` : '';
 const f = $('fb');
